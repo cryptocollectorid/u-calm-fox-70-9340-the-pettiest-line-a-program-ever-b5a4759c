@@ -10,6 +10,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 // victim is locked out of their own home by their own lock.
 const ENTRY = "My smart lock updated overnight and now only opens for the previous tenant.";
 
+// Fail loudly instead of silently writing an invalid entry: the gate
+// requires 1-140 characters, so reject an empty or over-long line here.
+if (ENTRY.length < 1 || ENTRY.length > 140) {
+  throw new Error(`ENTRY must be 1-140 characters, got ${ENTRY.length}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
 console.log(`Wrote ${ENTRY.length} characters to /output/entry.txt`);
